@@ -108,3 +108,12 @@ interaction.plot(q3_data$harvest, q3_data$treatment, q3_data$yield,
                  xlab = "Harvest", ylab = "Mean forage yield (g per 0.5 m²)",
                  trace.label = "Treatment")
 
+par(mfrow = c(1, 2))
+plot(fit3, which = 1)   # residuals vs. fitted
+plot(fit3, which = 2)   # Q-Q plot
+par(mfrow = c(1, 1))
+
+
+
+
+
