@@ -114,6 +114,5 @@ plot(fit3, which = 2)   # Q-Q plot
 par(mfrow = c(1, 1))
 
 
-
-
+confint(fit3)
 
