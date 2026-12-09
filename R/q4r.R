@@ -109,3 +109,12 @@ c(beta0 = beta0_hat, beta1 = beta1_hat, SE_beta1 = SEbeta1hat,
   t = t_stat, p = p_value)
 
 confint(fit4)
+
+tapply(temp_all$date, temp_all$year, range)
+season_start <- as.Date(c("Year 1" = "2021-04-01", "Year 2" = "2022-04-01"))
+temp_all <- temp_all[temp_all$date >= season_start[temp_all$year], ]
+q4_data_narrow <- aggregate(temp ~ plot + year, data = temp_all, FUN = mean)
+q4_narrow <- merge(plot_yield, q4_data_narrow, by = c("plot", "year"))
+fit4_narrow <- lm(yield ~ temp, data = q4_narrow)
+summary(fit4_narrow)$coefficients["temp", ]   # slope, SE, t, p-value
+
