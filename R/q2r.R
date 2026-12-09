@@ -82,10 +82,13 @@ par(mfrow = c(1, 1))
 # treatment * weedy answers the question; year accounts for year differences.
 # A full three-way model isn't possible because Year 2 has no
 # weed-free Fluctuating plots.
-fit2 <- lm(yield ~ treatment * weedy + year, data = q2_data)
+fit2 <- lm(yield ~ treatment * weedy, data = q2_data)
 
 anova(fit2)    # the treatment:weedy row tests whether the effect differs by weed status
 summary(fit2)
+
+# Should we include the year?
+anova(fit2, lm(yield ~ treatment * weedy + year, data = q2_data))
 
 # Mean yield for each treatment in weedy and weed-free plots
 tapply(q2_data$yield, list(q2_data$treatment, q2_data$weedy), mean)
@@ -96,3 +99,4 @@ interaction.plot(q2_data$treatment, q2_data$weedy, q2_data$yield,
                  trace.label = "Weeds")
 
 confint(fit2)
+
