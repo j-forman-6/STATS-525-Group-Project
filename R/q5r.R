@@ -129,13 +129,6 @@ p_value <- 2 * pt(-abs(t_stat), df = n - 2)
 c(beta0 = beta0_hat, beta1 = beta1_hat, SE_beta1 = SEbeta1hat,
   t = t_stat, p = p_value)
 
-<<<<<<< HEAD
-
-
-
-
-
-
 
 q5_trim <- q5_data[-nrow(q5_data), ]    # drop the last row
 

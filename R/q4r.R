@@ -31,7 +31,10 @@ yield_all <- yield_all[!is.na(yield_all$yield), ]
 
 plot_yield <- aggregate(yield ~ plot + year, data = yield_all, FUN = mean)
 
-# Last harvest date in each year (end of the growing season window)
+# Growing-season window: April 1 through the last harvest of each year
+# (the raw temperature records start the previous fall, so without a
+# start date the averages would include a whole winter)
+season_start <- as.Date(c("Year 1" = "2021-04-01", "Year 2" = "2022-04-01"))
 last_harvest <- tapply(yield_all$date, yield_all$year, max)
 
 # ---- Temperature: mean daily temperature per plot ----
@@ -41,10 +44,14 @@ t2 <- data.frame(plot = temp_y2$plot, year = "Year 2",
                  date = to_date(temp_y2$Date), temp = temp_y2$dly.avg)
 temp_all <- rbind(t1, t2)
 
-# Keep days up to the last harvest of that year
+# Keep only days inside the growing-season window
 temp_all <- temp_all[!is.na(temp_all$date) &
+                       temp_all$date >= season_start[temp_all$year] &
                        temp_all$date <= as.Date(last_harvest[temp_all$year],
                                                 origin = "1970-01-01"), ]
+
+# Check the window
+tapply(temp_all$date, temp_all$year, range)
 
 plot_temp <- aggregate(temp ~ plot + year, data = temp_all, FUN = mean)
 
@@ -54,6 +61,7 @@ q4_data <- merge(plot_yield, plot_temp, by = c("plot", "year"))
 # Check how many plots matched in each year
 table(plot_yield$year)   # plots with yield data
 table(q4_data$year)      # plots with both yield and temperature
+range(q4_data$temp)      # temperature range for the write-up
 
 # ---- Exploratory plots ----
 par(mfrow = c(1, 3))
@@ -109,3 +117,5 @@ c(beta0 = beta0_hat, beta1 = beta1_hat, SE_beta1 = SEbeta1hat,
   t = t_stat, p = p_value)
 
 confint(fit4)
+
+anova(fit4)

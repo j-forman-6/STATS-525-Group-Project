@@ -80,7 +80,7 @@ boxplot(yield ~ harvest, data = q3_data, col = "grey85",
 stripchart(yield ~ harvest, data = q3_data, vertical = TRUE,
            method = "jitter", pch = 16, cex = 0.6,
            col = adjustcolor("darkorange", 0.6), add = TRUE)
-
+unique(q3_data[, c("year", "harvest", "date")])
 n_harv <- nlevels(q3_data$harvest)
 harv_cols <- hcl.colors(n_harv, "Oranges")
 boxplot(yield ~ treatment + harvest, data = q3_data,
