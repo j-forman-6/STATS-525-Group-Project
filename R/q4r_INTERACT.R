@@ -92,6 +92,7 @@ anova(fit7)
 
 # Same tests as model comparisons
 anova(fit7_trt, fit7_add)   # does temperature add anything beyond treatment?
+anova(fit7_trt, fit7)
 anova(fit7_add, fit7)       # does the temperature slope differ by treatment?
 
 # Final model output
@@ -103,3 +104,4 @@ par(mfrow = c(1, 2))
 plot(fit7_add, which = 1)   # residuals vs. fitted
 plot(fit7_add, which = 2)   # Q-Q plot
 par(mfrow = c(1, 1))
+
