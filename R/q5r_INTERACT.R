@@ -118,3 +118,36 @@ par(mfrow = c(1, 2))
 plot(fit8_add, which = 1)
 plot(fit8_add, which = 2)
 par(mfrow = c(1, 1))
+
+# ---- Remove the high-leverage harvest (Oct 1, 2021; 15.84 in), as in Q5 ----
+# Confirm it is high leverage at this level too
+h8 <- hatvalues(fit8_add)
+tapply(h8, q8_data$date, mean)          # mean leverage per harvest
+2 * length(coef(fit8_add)) / nrow(q8_data)   # cutoff 2(p+1)/n
+
+q8_del <- q8_data[q8_data$date != as.Date("2021-10-01"), ]
+nrow(q8_del)                            # should be 150
+
+fit8_trt_d <- lm(yield ~ treatment, data = q8_del)
+fit8_add_d <- lm(yield ~ treatment + precip, data = q8_del)
+fit8_d     <- lm(yield ~ treatment * precip, data = q8_del)
+
+anova(fit8_d)                    # sequential: treatment, precip, interaction
+anova(fit8_trt_d, fit8_add_d)    # rain beyond treatment
+anova(fit8_add_d, fit8_d)        # interaction
+summary(fit8_add_d)
+
+confint(fit8_d)
+
+summary(fit8_d)
+# Plot with and without the point
+plot(jitter(q8_data$precip, 0.5), q8_data$yield, pch = 16,
+     col = adjustcolor(cols[q8_data$treatment], 0.5),
+     xlab = "Precipitation since previous harvest (in)",
+     ylab = "Forage yield (g per 0.5 m²)",
+     main = "Yield vs. precipitation (with and without Oct 1, 2021)")
+abline(lm(yield ~ precip, data = q8_data), lwd = 2)
+abline(lm(yield ~ precip, data = q8_del), lwd = 2, lty = 2)
+legend("topright", lty = c(1, 2), lwd = 2, bty = "n",
+       legend = c("All harvests", "Oct 1, 2021 removed"))
+
